@@ -1,0 +1,70 @@
+/* Typography overrides for premium feel */
+:root {
+    --brand-accent: #991B1B;
+}
+
+body {
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Navbar Transparency Gradient */
+.nav-scrolled {
+    background-color: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero Zoom Effect */
+@keyframes slowZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+.hero-image {
+    animation: slowZoom 20s infinite alternate linear;
+}
+
+/* Smooth Image Loading */
+img {
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Service Card Hover Lift */
+.service-card {
+    will-change: transform, box-shadow;
+}
+
+/* Form Focus Styles */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--brand-accent);
+}
+
+/* Selection Color */
+::selection {
+    background-color: var(--brand-accent);
+    color: white;
+}

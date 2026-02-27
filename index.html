@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CR FRANCE - Votre partenaire expert en construction et rénovation à Paris. Appartements, locaux commerciaux, travaux généraux.">
+    <title>CR FRANCE | Construction & Rénovation Paris</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0F172A', // Slate 900
+                            primary: '#1E293B', // Slate 800
+                            accent: '#991B1B', // Red 800 (Muted)
+                            light: '#F8FAFC', // Slate 50
+                            concrete: '#E2E8F0', // Slate 200
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2700&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-brand-light text-brand-primary antialiased selection:bg-brand-accent selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-brand-accent text-white flex items-center justify-center font-heading font-bold text-xl rounded-sm">CR</div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-lg leading-none tracking-tight text-white group-hover:text-brand-concrete transition-colors" id="nav-logo-text">CR FRANCE</span>
+                        <span class="text-[10px] uppercase tracking-widest text-gray-300 font-medium leading-none mt-1 group-hover:text-white transition-colors" id="nav-sub-text">Construction</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="nav-link text-sm uppercase tracking-wide font-medium text-gray-300 hover:text-white transition-colors">À propos</a>
+                    <a href="#services" class="nav-link text-sm uppercase tracking-wide font-medium text-gray-300 hover:text-white transition-colors">Expertise</a>
+                    <a href="#projects" class="nav-link text-sm uppercase tracking-wide font-medium text-gray-300 hover:text-white transition-colors">Réalisations</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-brand-accent hover:bg-red-800 text-white text-sm font-semibold rounded-sm transition-all shadow-lg hover:shadow-red-900/20">
+                        Devis Gratuit
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white/50 hover:text-white">
+                <i data-lucide="x" class="w-10 h-10"></i>
+            </button>
+            <a href="#about" class="mobile-link text-2xl font-heading font-bold text-white hover:text-brand-accent">À propos</a>
+            <a href="#services" class="mobile-link text-2xl font-heading font-bold text-white hover:text-brand-accent">Expertise</a>
+            <a href="#projects" class="mobile-link text-2xl font-heading font-bold text-white hover:text-brand-accent">Réalisations</a>
+            <a href="#contact" class="mobile-link text-2xl font-heading font-bold text-white hover:text-brand-accent">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop" alt="Chantier de rénovation Paris" class="w-full h-full object-cover hero-image scale-110">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full pt-20">
+            <div class="max-w-3xl overflow-hidden">
+                <h1 class="hero-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-extrabold text-white leading-[1.1] mb-6 tracking-tight opacity-0 translate-y-10">
+                    L'Art de <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-400">Construire.</span>
+                </h1>
+                <p class="hero-subtitle text-lg sm:text-xl text-gray-300 mb-10 max-w-xl font-light leading-relaxed opacity-0 translate-y-10 border-l-2 border-brand-accent pl-6">
+                    Votre partenaire construction & rénovation à Paris. CR FRANCE accompagne vos projets avec expertise, rigueur et respect des délais.
+                </p>
+                <div class="hero-cta flex flex-col sm:flex-row gap-4 opacity-0 translate-y-10">
+                    <a href="#contact" class="group px-8 py-4 bg-brand-accent text-white font-semibold text-lg rounded-sm hover:bg-white hover:text-brand-accent transition-all duration-300 flex items-center justify-center gap-2">
+                        Demander un devis
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#projects" class="group px-8 py-4 border border-white/30 text-white font-semibold text-lg rounded-sm hover:bg-white/10 backdrop-blur-sm transition-all duration-300 flex items-center justify-center">
+                        Nos réalisations
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </header>
+
+    <!-- Company Intro -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative about-image-container opacity-0">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-brand-accent z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2732&auto=format&fit=crop" alt="Équipe CR France" class="relative z-10 w-full h-[500px] object-cover grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl rounded-sm">
+                    <div class="absolute bottom-10 -right-10 bg-brand-dark p-8 z-20 shadow-xl max-w-xs hidden md:block">
+                        <p class="text-white font-heading font-bold text-4xl mb-1">10+</p>
+                        <p class="text-gray-400 text-sm uppercase tracking-wider">Années d'expérience à Paris</p>
+                    </div>
+                </div>
+                
+                <div class="about-content opacity-0 translate-x-10">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="h-[1px] w-12 bg-brand-accent"></span>
+                        <span class="text-brand-accent font-bold uppercase tracking-widest text-sm">À Propos</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-heading font-bold text-brand-dark mb-6 leading-tight">
+                        Excellence et Rigueur <br> au Service de Votre Habitat.
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Basée dans le 12ème arrondissement, <strong>CR FRANCE</strong> est une référence parisienne en matière de rénovation et de construction. Nous transformons vos espaces de vie et de travail avec une attention méticuleuse aux détails.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Que ce soit pour la réhabilitation d'un appartement haussmannien ou la modernisation de locaux commerciaux, notre équipe pluridisciplinaire maîtrise chaque étape du chantier, du gros œuvre aux finitions les plus délicates.
+                    </p>
+                    
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <li class="flex items-center gap-3 text-brand-primary font-medium">
+                            <i data-lucide="check-circle-2" class="text-brand-accent w-5 h-5"></i> Respect des délais
+                        </li>
+                        <li class="flex items-center gap-3 text-brand-primary font-medium">
+                            <i data-lucide="check-circle-2" class="text-brand-accent w-5 h-5"></i> Équipe qualifiée
+                        </li>
+                        <li class="flex items-center gap-3 text-brand-primary font-medium">
+                            <i data-lucide="check-circle-2" class="text-brand-accent w-5 h-5"></i> Garantie décennale
+                        </li>
+                        <li class="flex items-center gap-3 text-brand-primary font-medium">
+                            <i data-lucide="check-circle-2" class="text-brand-accent w-5 h-5"></i> Devis transparents
+                        </li>
+                    </ul>
+
+                    <a href="#services" class="inline-flex items-center gap-2 text-brand-dark font-bold border-b-2 border-brand-accent hover:text-brand-accent transition-colors pb-1">
+                        Découvrir notre expertise <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="text-center mb-20 section-header opacity-0 translate-y-10">
+                <span class="text-brand-accent font-bold uppercase tracking-widest text-sm mb-2 block">Nos Services</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark">Une Expertise Complète</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card group bg-white p-10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-transparent hover:border-gray-100">
+                    <div class="w-14 h-14 bg-brand-light group-hover:bg-brand-accent rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="hammer" class="w-7 h-7 text-brand-dark group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-brand-dark mb-3">Construction Générale</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Gros œuvre, maçonnerie et structures. Nous bâtissons des fondations solides pour tous vos projets immobiliers neufs ou extensions.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card group bg-white p-10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-transparent hover:border-gray-100">
+                    <div class="w-14 h-14 bg-brand-light group-hover:bg-brand-accent rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="home" class="w-7 h-7 text-brand-dark group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-brand-dark mb-3">Rénovation Complète</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Transformation intégrale de votre habitat. Remise aux normes, redistribution des pièces et modernisation des équipements.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card group bg-white p-10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-transparent hover:border-gray-100">
+                    <div class="w-14 h-14 bg-brand-light group-hover:bg-brand-accent rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="paint-bucket" class="w-7 h-7 text-brand-dark group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-brand-dark mb-3">Travaux Intérieurs</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Peinture, plâtrerie, revêtements de sols et murs. Des finitions soignées pour un intérieur qui vous ressemble.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card group bg-white p-10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-transparent hover:border-gray-100">
+                    <div class="w-14 h-14 bg-brand-light group-hover:bg-brand-accent rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="layout-dashboard" class="w-7 h-7 text-brand-dark group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-brand-dark mb-3">Rénovation Appartements</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Spécialistes des appartements parisiens. Optimisation de l'espace, studios, lofts et surfaces familiales.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card group bg-white p-10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-transparent hover:border-gray-100">
+                    <div class="w-14 h-14 bg-brand-light group-hover:bg-brand-accent rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="trees" class="w-7 h-7 text-brand-dark group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-brand-dark mb-3">Aménagement Extérieur</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Terrasses, façades et cours intérieures. Valorisez vos espaces extérieurs avec des matériaux durables.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card group bg-white p-10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-transparent hover:border-gray-100">
+                    <div class="w-14 h-14 bg-brand-light group-hover:bg-brand-accent rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="ruler" class="w-7 h-7 text-brand-dark group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-brand-dark mb-3">Extension & Surélévation</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Gagnez des mètres carrés. Agrandissement de maison ou surélévation en milieu urbain dense.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 section-header opacity-0 translate-y-10">
+                <div>
+                    <span class="text-brand-accent font-bold uppercase tracking-widest text-sm mb-2 block">Portfolio</span>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark">Nos Réalisations Récents</h2>
+                </div>
+                <div class="flex gap-4 mt-6 md:mt-0">
+                    <button class="filter-btn active px-4 py-2 text-sm font-semibold border-b-2 border-brand-accent text-brand-dark">Tous</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold border-b-2 border-transparent text-gray-400 hover:text-brand-dark transition-colors">Appartements</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold border-b-2 border-transparent text-gray-400 hover:text-brand-dark transition-colors">Locaux Pro</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]">
+                <!-- Project 1 (Large) -->
+                <div class="project-item group relative overflow-hidden row-span-2 rounded-sm cursor-pointer lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2070&auto=format&fit=crop" alt="Rénovation Haussmannien" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-widest mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">Appartement</span>
+                        <h3 class="text-white text-2xl font-heading font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-150">Rénovation Haussmannien - Paris 16</h3>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-item group relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" alt="Bureaux Modernes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-widest mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">Commercial</span>
+                        <h3 class="text-white text-xl font-heading font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-150">Bureaux Tech - La Défense</h3>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-item group relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2574&auto=format&fit=crop" alt="Cuisine Moderne" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-widest mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">Intérieur</span>
+                        <h3 class="text-white text-xl font-heading font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-150">Cuisine Ouverte - Paris 11</h3>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-item group relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop" alt="Salon Minimaliste" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-widest mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">Appartement</span>
+                        <h3 class="text-white text-xl font-heading font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-150">Loft Industriel - Pantin</h3>
+                    </div>
+                </div>
+                 <!-- Project 5 -->
+                 <div class="project-item group relative overflow-hidden rounded-sm cursor-pointer lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1556912173-3db9963eecc4?q=80&w=2070&auto=format&fit=crop" alt="Salle de bain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-widest mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">Rénovation</span>
+                        <h3 class="text-white text-xl font-heading font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-150">Suite Parentale - Vincennes</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                 <a href="#contact" class="inline-block px-8 py-3 border border-brand-dark text-brand-dark font-semibold hover:bg-brand-dark hover:text-white transition-all duration-300">
+                    Voir tous les projets
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-white/5 skew-x-12 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Pourquoi choisir <br>CR FRANCE ?</h2>
+                    <p class="text-gray-400 mb-8 max-w-md">Nous ne construisons pas seulement des murs, nous bâtissons la confiance. Notre réputation à Paris s'est forgée sur des valeurs solides.</p>
+                    <a href="#contact" class="px-6 py-3 bg-brand-accent hover:bg-white hover:text-brand-accent text-white font-semibold transition-all duration-300 inline-block">Démarrer votre projet</a>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <div class="feature-block opacity-0 translate-y-4">
+                        <i data-lucide="clock" class="w-10 h-10 text-brand-accent mb-4"></i>
+                        <h4 class="font-heading font-bold text-xl mb-2">Respect des Délais</h4>
+                        <p class="text-gray-400 text-sm">Une planification rigoureuse pour une livraison en temps et en heure, sans surprise.</p>
+                    </div>
+                    <div class="feature-block opacity-0 translate-y-4" style="transition-delay: 100ms;">
+                        <i data-lucide="shield-check" class="w-10 h-10 text-brand-accent mb-4"></i>
+                        <h4 class="font-heading font-bold text-xl mb-2">Finitions Haut de Gamme</h4>
+                        <p class="text-gray-400 text-sm">Le souci du détail est notre signature. Matériaux nobles et pose impeccable.</p>
+                    </div>
+                    <div class="feature-block opacity-0 translate-y-4" style="transition-delay: 200ms;">
+                        <i data-lucide="users" class="w-10 h-10 text-brand-accent mb-4"></i>
+                        <h4 class="font-heading font-bold text-xl mb-2">Équipe Expérimentée</h4>
+                        <p class="text-gray-400 text-sm">Des artisans qualifiés et passionnés par leur métier, encadrés par des chefs de chantier experts.</p>
+                    </div>
+                    <div class="feature-block opacity-0 translate-y-4" style="transition-delay: 300ms;">
+                        <i data-lucide="file-check" class="w-10 h-10 text-brand-accent mb-4"></i>
+                        <h4 class="font-heading font-bold text-xl mb-2">Devis Transparents</h4>
+                        <p class="text-gray-400 text-sm">Aucun coût caché. Des devis détaillés et clairs avant le démarrage des travaux.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (No stars) -->
+    <section class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <h2 class="text-3xl font-heading font-bold text-center text-brand-dark mb-16">Témoignages Clients</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 shadow-sm border-t-4 border-brand-accent relative">
+                    <i data-lucide="quote" class="w-8 h-8 text-brand-concrete absolute top-4 right-4"></i>
+                    <p class="text-gray-600 mb-6 italic">"CR France a réalisé la rénovation complète de notre appartement dans le Marais. Un travail d'une grande précision et une équipe toujours à l'écoute. Le résultat dépasse nos attentes."</p>
+                    <div>
+                        <p class="font-bold text-brand-dark">Jean-Marc L.</p>
+                        <p class="text-xs text-gray-500 uppercase">Rénovation Paris 3ème</p>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 shadow-sm border-t-4 border-brand-accent relative">
+                     <i data-lucide="quote" class="w-8 h-8 text-brand-concrete absolute top-4 right-4"></i>
+                    <p class="text-gray-600 mb-6 italic">"Professionnalisme exemplaire pour l'aménagement de nos bureaux. Les délais ont été respectés malgré les contraintes techniques du bâtiment. Je recommande vivement."</p>
+                    <div>
+                        <p class="font-bold text-brand-dark">Sophie Dubois</p>
+                        <p class="text-xs text-gray-500 uppercase">Locaux Commerciaux, Paris 12</p>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 shadow-sm border-t-4 border-brand-accent relative">
+                     <i data-lucide="quote" class="w-8 h-8 text-brand-concrete absolute top-4 right-4"></i>
+                    <p class="text-gray-600 mb-6 italic">"Nous avons fait appel à eux pour une extension de maison. Le chantier a été tenu propre tout le long, et la communication était fluide. Une entreprise de confiance."</p>
+                    <div>
+                        <p class="font-bold text-brand-dark">Laurent & Marie</p>
+                        <p class="text-xs text-gray-500 uppercase">Extension, Vincennes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <span class="text-brand-accent font-bold uppercase tracking-widest text-sm mb-2 block">Contactez-nous</span>
+                    <h2 class="text-4xl font-heading font-bold text-brand-dark mb-8">Parlons de votre projet</h2>
+                    <p class="text-gray-600 mb-10 text-lg">Prêt à démarrer ? Remplissez le formulaire ou contactez-nous directement pour une estimation gratuite.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-light flex items-center justify-center text-brand-accent shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Adresse</h4>
+                                <p class="text-gray-600">101 Bd Poniatowski, 75012 Paris, France</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-light flex items-center justify-center text-brand-accent shrink-0">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Téléphone</h4>
+                                <a href="tel:+33758135376" class="text-gray-600 hover:text-brand-accent transition-colors">+33 7 58 13 53 76</a>
+                                <p class="text-sm text-gray-400 mt-1">Lun-Sam: 8h00 - 19h00</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-light flex items-center justify-center text-brand-accent shrink-0">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Email</h4>
+                                <a href="mailto:contact@crfrance.fr" class="text-gray-600 hover:text-brand-accent transition-colors">contact@cr-france.fr</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="mt-10 h-64 bg-gray-100 w-full overflow-hidden rounded-sm grayscale hover:grayscale-0 transition-all duration-500">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2626.3578762744773!2d2.399678376483244!3d48.83234977132869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e672624479901d%3A0xc3b538e14643c16a!2s101%20Bd%20Poniatowski%2C%2075012%20Paris%2C%20France!5e0!3m2!1sen!2sus!4v1708945632123!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="bg-brand-light p-8 md:p-10 rounded-sm shadow-sm">
+                    <form class="space-y-6" id="contact-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nom" class="block text-sm font-semibold text-gray-700 mb-2">Nom complet</label>
+                                <input type="text" id="nom" class="w-full px-4 py-3 bg-white border border-gray-200 focus:border-brand-accent focus:ring-0 outline-none transition-colors" placeholder="Votre nom" required>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">Téléphone</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-3 bg-white border border-gray-200 focus:border-brand-accent focus:ring-0 outline-none transition-colors" placeholder="Votre numéro" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-white border border-gray-200 focus:border-brand-accent focus:ring-0 outline-none transition-colors" placeholder="votre@email.com" required>
+                        </div>
+                        <div>
+                            <label for="project-type" class="block text-sm font-semibold text-gray-700 mb-2">Type de projet</label>
+                            <select id="project-type" class="w-full px-4 py-3 bg-white border border-gray-200 focus:border-brand-accent focus:ring-0 outline-none transition-colors">
+                                <option>Rénovation complète</option>
+                                <option>Construction neuve</option>
+                                <option>Extension</option>
+                                <option>Salle de bain / Cuisine</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Description du projet</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-white border border-gray-200 focus:border-brand-accent focus:ring-0 outline-none transition-colors" placeholder="Dites-nous en plus sur vos besoins..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-accent text-white font-bold py-4 hover:bg-red-800 transition-colors shadow-lg hover:shadow-red-900/20">
+                            Envoyer ma demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <h3 class="text-2xl font-heading font-bold mb-6 flex items-center gap-2">
+                        <div class="w-8 h-8 bg-brand-accent flex items-center justify-center text-sm rounded-sm">CR</div>
+                        CR FRANCE
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Expert en construction et rénovation à Paris et en Île-de-France. Qualité, rigueur et professionnalisme.
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Navigation</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Accueil</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">À propos</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Nos Services</a></li>
+                        <li><a href="#projects" class="hover:text-white transition-colors">Réalisations</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Prestations</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li>Rénovation d'appartement</li>
+                        <li>Construction maison</li>
+                        <li>Aménagement de bureaux</li>
+                        <li>Extension & Surélévation</li>
+                        <li>Maçonnerie générale</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Coordonnées</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brand-accent mt-0.5"></i>
+                            <span>101 Bd Poniatowski,<br>75012 Paris</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-brand-accent"></i>
+                            <a href="tel:+33758135376" class="hover:text-white transition-colors">+33 7 58 13 53 76</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                             <i data-lucide="mail" class="w-5 h-5 text-brand-accent"></i>
+                             <a href="mailto:contact@cr-france.fr" class="hover:text-white transition-colors">contact@cr-france.fr</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2024 CR FRANCE. Tous droits réservés.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Mentions Légales</a>
+                    <a href="#" class="hover:text-white transition-colors">Politique de Confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- JS Files -->
+    <script type="module" src="animations.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
